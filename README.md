@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo-vetex.png" alt="Logo Vetex — Tecnologia que Conecta" width="420"/>
+  <img src="logo-vetex.png.png" alt="Logo Vetex — Tecnologia que Conecta" width="420"/>
   <h1>VETEX — Teleoperação Robótica por Visão Computacional</h1>
   <p><strong>A inteligência por trás do movimento: controle sem contato de mãos robóticas em tempo real.</strong></p>
 
