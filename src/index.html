@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InMoov — Central de Controle & Visão Computacional</title>
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #070a13;">
+
+  <div class="modal-box" style="max-width: 580px; text-align: center; border: 1px solid var(--border-focus); padding: 40px;">
+    <div style="margin-bottom: 16px; display: flex; justify-content: center;">
+      <img src="static/img/logo_vetex.jpg" alt="VETEX Logo" style="width: 110px; height: 110px; border-radius: 18px; border: 1px solid rgba(0,240,255,0.45); box-shadow: 0 0 25px rgba(0,240,255,0.25); object-fit: cover;">
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 2rem; color: #fff; margin-bottom: 8px;">
+      VETEX • INMOOV ROBOTICS
+    </h1>
+    <p style="color: var(--cyan-neon); font-family: var(--font-mono); font-size: 0.9rem; margin-bottom: 24px;">
+      Visão Computacional & Controle de Mão Robótica
+    </p>
+
+    <div style="background: rgba(13, 19, 34, 0.85); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; text-align: left; margin-bottom: 24px;">
+      <h3 style="font-size: 1rem; color: var(--emerald-neon); margin-bottom: 10px; font-family: var(--font-display);">
+        <i class="fa-solid fa-circle-play"></i> Como Iniciar o Sistema Completo:
+      </h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+        Para ativar a <strong>Visão Computacional (MediaPipe)</strong>, <strong>Câmera</strong> e <strong>ESP32</strong>, dê um duplo clique no arquivo:
+      </p>
+      <div style="background: #04060a; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; margin-top: 10px; font-family: var(--font-mono); font-size: 1.05rem; color: var(--emerald-neon); display: flex; align-items: center; justify-content: space-between;">
+        <span>📁 INICIAR_INMOOV.bat</span>
+        <span style="font-size: 0.75rem; color: var(--text-dim);">Duplo Clique</span>
+      </div>
+    </div>
+
+    <div id="connectionStatus" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <i class="fa-solid fa-spinner fa-spin"></i> Verificando servidor Python em http://127.0.0.1:8000 ...
+    </div>
+  </div>
+
+  <script>
+    // Auto-detection & instant redirect
+    async function checkServer() {
+      try {
+        const res = await fetch("http://127.0.0.1:8000/api/status", { mode: "cors" });
+        if (res.ok) {
+          document.getElementById("connectionStatus").innerHTML = "<strong style='color: #00ff88;'><i class='fa-solid fa-check'></i> Servidor Conectado! Redirecionando...</strong>";
+          setTimeout(() => {
+            window.location.href = "http://127.0.0.1:8000";
+          }, 300);
+          return;
+        }
+      } catch (e) {}
+      setTimeout(checkServer, 1000);
+    }
+    checkServer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# InMoov Robotics & Computer Vision Platform - Dependências do Sistema
+fastapi>=0.110.0
+uvicorn>=0.28.0
+websockets>=12.0
+pydantic>=2.6.0
+python-multipart>=0.0.9
+mediapipe==0.10.35
+opencv-contrib-python==4.11.0.86
+pyserial>=3.5
+numpy>=1.26.0
+msvc-runtime>=14.40.0; sys_platform == 'win32'
